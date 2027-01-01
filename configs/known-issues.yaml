@@ -1,0 +1,20 @@
+# Known issues: documentation only. Reports mark matching failures as known and
+# list every entry with its result. Outcomes and exit codes do not change.
+#
+# Match keys (all optional; every key given must match):
+#   model    catalog model name
+#   data     use case, set or item, e.g. troubleshooting/kubelet_target_down_alert
+#   mode     agentic | chat
+#   profile  run profile name (smoke, eval, full, ...) or e2e
+#   test     pytest node ID or pattern (E2E)
+#
+# Example entry with placeholder values; replace with real data once it is
+# decided which known issues are public.
+
+schema_version: 1
+
+issues:
+  - jira: OLS-0000
+    model: example-model
+    mode: agentic
+    note: Example entry documenting a known provider limitation.

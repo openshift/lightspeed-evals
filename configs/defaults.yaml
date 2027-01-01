@@ -1,0 +1,67 @@
+# Repository defaults: rarely edited.
+#   product  components and product defaults per mode (deployed configuration)
+#   eval     common lightspeed-eval settings (judge models come from the catalog)
+
+schema_version: 1
+
+product:
+  namespace: openshift-lightspeed
+  installer: direct
+  default_version: latest          # Konflux :main tags
+
+  components:
+    operator:
+      repo: openshift/lightspeed-operator
+      image: quay.io/redhat-user-workloads/crt-nshift-lightspeed-tenant/ols/lightspeed-operator
+      modes: [chat, agentic]
+    agentic-operator:
+      repo: openshift/lightspeed-agentic-operator
+      image: quay.io/redhat-user-workloads/crt-nshift-lightspeed-tenant/lightspeed-agentic-operator
+      modes: [agentic]
+    sandbox:
+      repo: openshift/lightspeed-agentic-sandbox
+      image: quay.io/redhat-user-workloads/crt-nshift-lightspeed-tenant/lightspeed-agentic-sandbox
+      modes: [agentic]
+    service:
+      repo: openshift/lightspeed-service
+      image: quay.io/redhat-user-workloads/crt-nshift-lightspeed-tenant/ols/lightspeed-service
+      modes: [chat]
+
+  chat:
+    olsconfig:                     # merged into OLSConfig spec; llm.providers is generated
+      ols:
+        logLevel: DEBUG
+  agentic:
+    olsconfig:
+      agenticOLS:
+        sandboxMode: bare-pod
+    agent: {}                      # merged into every generated Agent spec
+    approval: analysis-only        # analysis auto-approved; execution needs --remediation
+  local:
+    olsconfig: {}                  # base for a locally launched service
+
+eval:
+  core:
+    max_threads: 1
+    fail_on_invalid_data: true
+    skip_on_failure: true
+    cache_enabled: false
+  judge_panel: {}                  # panel behavior only
+  agent_defaults:
+    timeout: 900
+    poll_interval: 5
+  storage:
+    - type: file
+      summary_config_sections: [llm_pool, judge_panel, agents]
+      enabled_outputs: [csv, json, txt]
+  visualization:
+    enabled_graphs: []
+  environment:
+    LITELLM_LOG: ERROR
+    DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+    DEEPEVAL_DISABLE_PROGRESS_BAR: "YES"
+  logging:
+    source_level: INFO
+    package_level: ERROR
+    log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    show_timestamps: true
