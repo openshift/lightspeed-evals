@@ -1,0 +1,9 @@
+# `ola-evals run smoke`: does each model/build work? Judge off; lifecycle checks decide.
+models: "@smoke"
+judge: false
+data:
+  - { usecase: troubleshooting, tags: [smoke] }
+  - rag/short
+repeat: 1
+timeout: 8m
+report: [junit, markdown, smoke-summary]

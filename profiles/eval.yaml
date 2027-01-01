@@ -1,0 +1,9 @@
+# Default profile for `ola-evals run`: quality evaluation with the judge.
+models: "@eval"
+judge: gpt-6.1-sol
+data:
+  - { usecase: troubleshooting, tags: [core] }
+  - rag/short
+repeat: 1
+timeout: 15m
+report: [junit, markdown]

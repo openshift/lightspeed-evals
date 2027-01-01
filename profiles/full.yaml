@@ -1,0 +1,7 @@
+# `ola-evals run full`: full quality evaluation with repeats.
+models: "@full"
+judge: gpt-6.1-sol
+data: [troubleshooting, rag/full, cluster-updates]
+repeat: 3
+timeout: 20m
+report: [junit, markdown, matrix, trend]
